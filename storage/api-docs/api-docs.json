@@ -1,0 +1,425 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Portail Client Sage API",
+        "description": "API pour accéder aux données Sage 100 (Read-Only)",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Local server"
+        }
+    ],
+    "paths": {
+        "/api/clients": {
+            "get": {
+                "tags": [
+                    "Clients"
+                ],
+                "summary": "Liste de tous les clients",
+                "operationId": "413c12320d4121431e38339f45ecaa7c",
+                "responses": {
+                    "200": {
+                        "description": "Liste des clients récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Client"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/clients/{clientId}": {
+            "get": {
+                "tags": [
+                    "Clients"
+                ],
+                "summary": "Détails d'un client spécifique",
+                "operationId": "485f0a1c4f84f4c549fcc73787d16766",
+                "parameters": [
+                    {
+                        "name": "clientId",
+                        "in": "path",
+                        "description": "Numéro du client",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails du client",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Client"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Client non trouvé"
+                    }
+                }
+            }
+        },
+        "/api/clients/{clientId}/contacts": {
+            "get": {
+                "tags": [
+                    "Clients"
+                ],
+                "summary": "Liste des contacts d'un client",
+                "operationId": "5e17c987adebb7b05aae3b803c5f67c8",
+                "parameters": [
+                    {
+                        "name": "clientId",
+                        "in": "path",
+                        "description": "Numéro du client",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des contacts",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Contact"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/factures": {
+            "get": {
+                "tags": [
+                    "Factures"
+                ],
+                "summary": "Liste de toutes les factures",
+                "operationId": "99d06787048494132f2851382f5fe4dc",
+                "parameters": [
+                    {
+                        "name": "client_id",
+                        "in": "query",
+                        "description": "Filtrer par numéro de client",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "Type de document (0=Devis, 6=Facture)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des factures",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Facture"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/factures/{factureId}": {
+            "get": {
+                "tags": [
+                    "Factures"
+                ],
+                "summary": "Détails d'une facture spécifique",
+                "operationId": "667b1f09a085bb6f979bcc12d15db89f",
+                "parameters": [
+                    {
+                        "name": "factureId",
+                        "in": "path",
+                        "description": "Numéro de la facture",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détails de la facture avec lignes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FactureDetail"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Facture non trouvée"
+                    }
+                }
+            }
+        },
+        "/api/clients/{clientId}/factures": {
+            "get": {
+                "tags": [
+                    "Factures"
+                ],
+                "summary": "Liste des factures d'un client",
+                "operationId": "0827d34253d91d0cc6c7e7eea5958406",
+                "parameters": [
+                    {
+                        "name": "clientId",
+                        "in": "path",
+                        "description": "Numéro du client",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des factures du client",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Facture"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/factures/{factureId}/download": {
+            "get": {
+                "tags": [
+                    "Factures"
+                ],
+                "summary": "Télécharger une facture en PDF",
+                "operationId": "46aca5f7fafa43c85bc589dd23db9193",
+                "parameters": [
+                    {
+                        "name": "factureId",
+                        "in": "path",
+                        "description": "Numéro de la facture",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "PDF de la facture",
+                        "content": {
+                            "application/pdf": {}
+                        }
+                    },
+                    "404": {
+                        "description": "Facture non trouvée"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Client": {
+                "properties": {
+                    "CT_Num": {
+                        "type": "string",
+                        "example": "C00001"
+                    },
+                    "CT_Intitule": {
+                        "type": "string",
+                        "example": "Société ABC"
+                    },
+                    "CT_Adresse": {
+                        "type": "string",
+                        "example": "123 Rue Example"
+                    },
+                    "CT_CodePostal": {
+                        "type": "string",
+                        "example": "75001"
+                    },
+                    "CT_Ville": {
+                        "type": "string",
+                        "example": "Paris"
+                    },
+                    "CT_Email": {
+                        "type": "string",
+                        "example": "contact@abc.com"
+                    },
+                    "CT_Telephone": {
+                        "type": "string",
+                        "example": "0123456789"
+                    }
+                },
+                "type": "object"
+            },
+            "Contact": {
+                "properties": {
+                    "CO_No": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "CO_Nom": {
+                        "type": "string",
+                        "example": "Dupont"
+                    },
+                    "CO_Prenom": {
+                        "type": "string",
+                        "example": "Jean"
+                    },
+                    "CO_Fonction": {
+                        "type": "string",
+                        "example": "Directeur"
+                    },
+                    "CO_EMail": {
+                        "type": "string",
+                        "example": "jean.dupont@abc.com"
+                    },
+                    "CO_TelDirect": {
+                        "type": "string",
+                        "example": "0123456789"
+                    }
+                },
+                "type": "object"
+            },
+            "Facture": {
+                "properties": {
+                    "DO_Piece": {
+                        "type": "string",
+                        "example": "FA202400001"
+                    },
+                    "DO_Type": {
+                        "type": "integer",
+                        "example": 6
+                    },
+                    "DO_Date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-15"
+                    },
+                    "DO_Ref": {
+                        "type": "string",
+                        "example": "REF-001"
+                    },
+                    "DO_TotalHT": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1000
+                    },
+                    "DO_TotalTTC": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1200
+                    },
+                    "DO_NetAPayer": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1200
+                    }
+                },
+                "type": "object"
+            },
+            "FactureDetail": {
+                "properties": {
+                    "DO_Piece": {
+                        "type": "string",
+                        "example": "FA202400001"
+                    },
+                    "DO_Date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-15"
+                    },
+                    "DO_TotalTTC": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1200
+                    },
+                    "client": {
+                        "$ref": "#/components/schemas/Client"
+                    },
+                    "lignes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FactureLigne"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "FactureLigne": {
+                "properties": {
+                    "DL_Design": {
+                        "type": "string",
+                        "example": "Produit ABC"
+                    },
+                    "DL_Qte": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 5
+                    },
+                    "DL_PrixUnitaire": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 200
+                    },
+                    "DL_MontantHT": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1000
+                    },
+                    "DL_MontantTTC": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 1200
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Clients",
+            "description": "Clients"
+        },
+        {
+            "name": "Factures",
+            "description": "Factures"
+        }
+    ]
+}
