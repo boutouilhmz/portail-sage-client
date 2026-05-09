@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FactureController;
+use App\Http\Controllers\TestSageController;
 
 // Redirection
 Route::get('/', function () {
@@ -22,6 +23,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/factures', [FactureController::class, 'index'])->name('factures.index');
     Route::get('/factures/{id}', [FactureController::class, 'show'])->name('factures.show');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+    
+    // Test Sage
+    Route::get('/test-sage', [TestSageController::class, 'test'])->name('test.sage');
     
     // Placeholders
     Route::get('/contacts', function() { return view('contacts'); })->name('contacts.index');
